@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Sheep - Complete Assignment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐑 3D Sheep Animation 🐑</h1>
+        
+        <div class="canvas-wrapper">
+            <canvas id="webgl" width="800" height="600"></canvas>
+            <div id="fps-display">FPS: <span id="fps">60</span></div>
+        </div>
+
+        <div class="controls">
+            <!-- Global Rotation Sliders -->
+            <div class="control-group">
+                <h3>Global Rotation (uGlobalRotation)</h3>
+                <div class="slider-control">
+                    <label>X-Axis: <span id="rotXValue" class="slider-value">-15°</span></label>
+                    <input type="range" id="globalRotX" min="-180" max="180" value="-15" step="1">
+                </div>
+                <div class="slider-control">
+                    <label>Y-Axis: <span id="rotYValue" class="slider-value">25°</span></label>
+                    <input type="range" id="globalRotY" min="-180" max="180" value="25" step="1">
+                </div>
+            </div>
+
+            <!-- First Level Joint: Right Leg Hip -->
+            <div class="control-group">
+                <h3>Right Leg (1st & 2nd Level)</h3>
+                <div class="slider-control">
+                    <label>Hip (1st): <span id="rl1Value" class="slider-value">0°</span></label>
+                    <input type="range" id="rightLegHip" min="-60" max="60" value="0" step="1">
+                </div>
+                <div class="slider-control">
+                    <label>Knee (2nd): <span id="rl2Value" class="slider-value">0°</span></label>
+                    <input type="range" id="rightLegKnee" min="-60" max="60" value="0" step="1">
+                </div>
+            </div>
+
+            <!-- Third Level Joint: Left Leg -->
+            <div class="control-group">
+                <h3>Left Leg (3rd Level Joint)</h3>
+                <div class="slider-control">
+                    <label>Hip: <span id="ll1Value" class="slider-value">0°</span></label>
+                    <input type="range" id="leftLegHip" min="-60" max="60" value="0" step="1">
+                </div>
+                <div class="slider-control">
+                    <label>Knee: <span id="ll2Value" class="slider-value">0°</span></label>
+                    <input type="range" id="leftLegKnee" min="-60" max="60" value="0" step="1">
+                </div>
+            </div>
+
+            <!-- Animation Controls -->
+            <div class="control-group">
+                <h3>Animation Controls</h3>
+                <div class="button-group">
+                    <button id="walkBtn">Start Walk</button>
+                    <button id="resetBtn">Reset All</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info">
+            <p><strong>Controls:</strong></p>
+            <p>✓ Use sliders to control joints (1st, 2nd, 3rd level)</p>
+            <p>✓ Click + Drag on canvas to rotate view</p>
+            <p>✓ Scroll mouse wheel to zoom in/out</p>
+            <p>✓ Click "Start Walk" for walking animation</p>
+            <p>✓ <strong>Shift + Click</strong> on canvas for jump animation!</p>
+            <p><strong>FPS Display:</strong> Performance indicator in top-left of canvas</p>
+        </div>
+
+        <!-- Site link comment -->
+        <!-- Assignment Site: https://github.com/yourname/webgl-sheep-animation -->
+    </div>
+
+    <script src="webgl-utils.js"></script>
+    <script src="webgl-debug.js"></script>
+    <script src="cuon-utils.js"></script>
+    <script src="cuon-matrix.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
